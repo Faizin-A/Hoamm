@@ -4,21 +4,26 @@ public class TrashSpawner : MonoBehaviour
 {
     public GameObject[] trashPrefabs;
     public SpriteRenderer table;
-    public float interval = 1.5f;
+    public Transform spawnPoint;
     public float margin = 0.6f;
     public int maxTrash = 30;
+    public float cooldown = 0.15f;
 
-    void Start()
+    float nextTime;
+
+    void OnMouseDown()
     {
-        InvokeRepeating(nameof(Spawn), 1f, interval);
+        if (Time.time < nextTime) return;
+        if (Trash.Count >= maxTrash) return;
+        nextTime = Time.time + cooldown;
+
+        Spawn();
     }
 
     void Spawn()
     {
-        if (Trash.Count >= maxTrash) return;
-
         GameObject prefab = trashPrefabs[Random.Range(0, trashPrefabs.Length)];
-        GameObject obj = Instantiate(prefab, transform.position, Quaternion.identity);
+        GameObject obj = Instantiate(prefab, spawnPoint.position, Quaternion.identity);
 
         Bounds b = table.bounds;
         Vector3 target = new Vector3(
