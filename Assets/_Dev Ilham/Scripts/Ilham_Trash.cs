@@ -5,17 +5,30 @@ public class Trash : MonoBehaviour
 {
     public static int Count;
 
+    [Header("Nilai & Health")]
     public int value = 1;
+    public int maxHealth = 3;
+
+    [Header("Sprite per tahap (utuh -> rusak -> hancur)")]
+    public Sprite[] damageSprites;
+
+    [Header("Efek jatuh")]
     public float fallTime = 0.5f;
     public float startScale = 1.6f;
 
+    int health;
     bool landed;
     Vector3 baseScale;
+    SpriteRenderer sr;
+    Coroutine punchRoutine;
 
     void Awake()
     {
         Count++;
         baseScale = transform.localScale;
+        sr = GetComponent<SpriteRenderer>();
+        health = maxHealth;
+        UpdateSprite();
     }
 
     void OnDestroy() { Count--; }
@@ -48,7 +61,46 @@ public class Trash : MonoBehaviour
     void OnMouseDown()
     {
         if (!landed) return;
-        GameManager.Instance.AddMoney(value);
-        Destroy(gameObject);
+        TakeHit();
+    }
+
+    void TakeHit()
+    {
+        health -= GameManager.Instance.Damage;
+
+        if (health <= 0)
+        {
+            GameManager.Instance.AddMoney(value);
+            Destroy(gameObject);
+            return;
+        }
+
+        UpdateSprite();
+
+        if (punchRoutine != null) StopCoroutine(punchRoutine);
+        punchRoutine = StartCoroutine(Punch());
+    }
+
+    void UpdateSprite()
+    {
+        if (sr == null || damageSprites == null || damageSprites.Length == 0) return;
+
+        int stage = (maxHealth - health) * damageSprites.Length / maxHealth;
+        stage = Mathf.Clamp(stage, 0, damageSprites.Length - 1);
+        sr.sprite = damageSprites[stage];
+    }
+
+    IEnumerator Punch()
+    {
+        float t = 0f;
+        while (t < 1f)
+        {
+            t += Time.deltaTime / 0.1f;
+            float k = Mathf.Clamp01(t);
+            transform.localScale = baseScale * Mathf.Lerp(0.85f, 1f, k);
+            yield return null;
+        }
+        transform.localScale = baseScale;
+        punchRoutine = null;
     }
 }

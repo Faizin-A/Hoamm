@@ -5,7 +5,11 @@ public class TrashSpawner : MonoBehaviour
     public GameObject[] trashPrefabs;
     public SpriteRenderer table;
     public Transform spawnPoint;
-    public float margin = 0.6f;
+
+    [Header("Area mendarat (dihitung dari titik tengah Table)")]
+    public Vector2 areaOffset = new Vector2(0f, 0.1f);
+    public Vector2 areaSize = new Vector2(2.4f, 1.0f);
+
     public int maxTrash = 30;
     public float cooldown = 0.15f;
 
@@ -22,15 +26,27 @@ public class TrashSpawner : MonoBehaviour
 
     void Spawn()
     {
-        GameObject prefab = trashPrefabs[Random.Range(0, trashPrefabs.Length)];
+        int count = Mathf.Min(GameManager.Instance.UnlockedTypes, trashPrefabs.Length);
+        GameObject prefab = trashPrefabs[Random.Range(0, count)];
         GameObject obj = Instantiate(prefab, spawnPoint.position, Quaternion.identity);
+        obj.GetComponent<Trash>().Drop(RandomLandingPoint());
+    }
 
-        Bounds b = table.bounds;
-        Vector3 target = new Vector3(
-            Random.Range(b.min.x + margin, b.max.x - margin),
-            Random.Range(b.min.y + margin, b.max.y - margin),
+    Vector3 RandomLandingPoint()
+    {
+        Vector2 c = (Vector2)table.transform.position + areaOffset;
+        return new Vector3(
+            Random.Range(c.x - areaSize.x / 2f, c.x + areaSize.x / 2f),
+            Random.Range(c.y - areaSize.y / 2f, c.y + areaSize.y / 2f),
             0f);
+    }
 
-        obj.GetComponent<Trash>().Drop(target);
+    // kotak kuning = area mendarat sampah
+    void OnDrawGizmosSelected()
+    {
+        if (table == null) return;
+        Vector2 c = (Vector2)table.transform.position + areaOffset;
+        Gizmos.color = Color.yellow;
+        Gizmos.DrawWireCube(c, new Vector3(areaSize.x, areaSize.y, 0f));
     }
 }
