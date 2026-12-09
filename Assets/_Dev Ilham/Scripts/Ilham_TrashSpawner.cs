@@ -18,7 +18,7 @@ public class TrashSpawner : MonoBehaviour
     void OnMouseDown()
     {
         if (Time.time < nextTime) return;
-        if (Trash.Count >= maxTrash) return;
+        if (Trash.Count >= GameManager.Instance.MaxTrash) return;
         nextTime = Time.time + cooldown;
 
         Spawn();
@@ -26,8 +26,8 @@ public class TrashSpawner : MonoBehaviour
 
     void Spawn()
     {
-        int count = Mathf.Min(GameManager.Instance.UnlockedTypes, trashPrefabs.Length);
-        GameObject prefab = trashPrefabs[Random.Range(0, count)];
+        int index = GameManager.Instance.PickTrashIndex(trashPrefabs.Length);
+        GameObject prefab = trashPrefabs[index];
         GameObject obj = Instantiate(prefab, spawnPoint.position, Quaternion.identity);
         obj.GetComponent<Trash>().Drop(RandomLandingPoint());
     }

@@ -2,37 +2,62 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 
+
 public class GameManager : MonoBehaviour
 {
+[System.Serializable]
+public class ChanceUpgrade
+{
+    public string label = "Bottle";
+    public int trashIndex = 1;          // urutan di array Trash Prefabs (0 = kaleng)
+    public int baseCost = 20;
+    public float costMultiplier = 1.5f;
+    public int percentPerLevel = 10;    // tambahan peluang tiap level
+    public int maxLevel = 5;
+    public TMP_Text text;
+    public Button button;               // opsional
+
+    [HideInInspector] public int level;
+
+    public int Percent => level * percentPerLevel;
+    public bool IsMax => level >= maxLevel;
+    public int Cost => Mathf.RoundToInt(baseCost * Mathf.Pow(costMultiplier, level));
+}
     public static GameManager Instance;
 
     [Header("UI")]
     public TMP_Text moneyText;
-    public TMP_Text upgradeText;     // teks tombol upgrade damage
-    public TMP_Text unlockText;      // teks tombol variasi sampah
-    public Button upgradeButton;     // opsional
-    public Button unlockButton;      // opsional
+    public TMP_Text upgradeText;
+    public Button upgradeButton;
 
     [Header("Upgrade damage")]
     public int baseCost = 20;
     public float costMultiplier = 1.5f;
     public int damagePerLevel = 1;
     public int maxLevel = 10;
+    [Header("Upgrade kapasitas meja")]
+    public int startCapacity = 5;
+    public int capacityPerLevel = 5;
+    public int capacityBaseCost = 30;
+    public float capacityCostMultiplier = 1.5f;
+    public int capacityMaxLevel = 10;
+    public TMP_Text capacityText;
+    public Button capacityButton;
 
-    [Header("Upgrade variasi sampah")]
-    // harga membuka variasi ke-2, ke-3, dst. (jumlah isi = jumlah prefab - 1)
-    public int[] unlockCosts = { 30, 100 };
+    int capacityLevel;
+    public int MaxTrash => startCapacity + capacityLevel * capacityPerLevel;
+    int CapacityCost => Mathf.RoundToInt(capacityBaseCost * Mathf.Pow(capacityCostMultiplier, capacityLevel));
+    bool IsCapacityMax => capacityLevel >= capacityMaxLevel;
+
+    [Header("Upgrade peluang variasi sampah")]
+    public ChanceUpgrade[] chanceUpgrades;
 
     int money;
     int damageLevel;
-    int unlockedTypes = 1;   // awalnya hanya variasi pertama (kaleng)
 
     public int Damage => 1 + damageLevel * damagePerLevel;
-    public int UnlockedTypes => unlockedTypes;
-
     int UpgradeCost => Mathf.RoundToInt(baseCost * Mathf.Pow(costMultiplier, damageLevel));
     bool IsMaxLevel => damageLevel >= maxLevel;
-    bool IsAllUnlocked => unlockedTypes - 1 >= unlockCosts.Length;
 
     void Awake() { Instance = this; }
     void Start() { UpdateUI(); }
@@ -43,7 +68,6 @@ public class GameManager : MonoBehaviour
         UpdateUI();
     }
 
-    // tombol upgrade damage
     public void BuyDamageUpgrade()
     {
         if (IsMaxLevel) return;
@@ -55,16 +79,61 @@ public class GameManager : MonoBehaviour
         UpdateUI();
     }
 
-    // tombol variasi sampah baru
-    public void BuyTrashUnlock()
+    // dipanggil tombol; i = nomor di daftar Chance Upgrades (0, 1, ...)
+    public void BuyChanceUpgrade(int i)
     {
-        if (IsAllUnlocked) return;
-        int cost = unlockCosts[unlockedTypes - 1];
+        if (chanceUpgrades == null || i < 0 || i >= chanceUpgrades.Length) return;
+
+        ChanceUpgrade u = chanceUpgrades[i];
+        if (u.IsMax) return;
+
+        int cost = u.Cost;
         if (money < cost) return;
 
         money -= cost;
-        unlockedTypes++;
+        u.level++;
         UpdateUI();
+    }
+
+    public void BuyCapacityUpgrade()
+    {
+        if (IsCapacityMax) return;
+        int cost = CapacityCost;
+        if (money < cost) return;
+
+        money -= cost;
+        capacityLevel++;
+        UpdateUI();
+    }
+
+    // dipanggil spawner: mengembalikan nomor prefab yang akan keluar
+    public int PickTrashIndex(int prefabCount)
+    {
+        float[] weight = new float[prefabCount];
+        float rare = 0f;
+
+        foreach (ChanceUpgrade u in chanceUpgrades)
+        {
+            if (u.trashIndex > 0 && u.trashIndex < prefabCount)
+            {
+                weight[u.trashIndex] += u.Percent;
+                rare += u.Percent;
+            }
+        }
+
+        weight[0] = Mathf.Max(0f, 100f - rare);   // sisa peluang = kaleng
+
+        float total = 0f;
+        foreach (float w in weight) total += w;
+        if (total <= 0f) return 0;
+
+        float roll = Random.value * total;
+        for (int i = 0; i < weight.Length; i++)
+        {
+            if (roll < weight[i]) return i;
+            roll -= weight[i];
+        }
+        return 0;
     }
 
     void UpdateUI()
@@ -76,15 +145,26 @@ public class GameManager : MonoBehaviour
                 ? "Damage Lv." + damageLevel + " (MAX)"
                 : "Damage Lv." + damageLevel + "\nUpgrade: $" + UpgradeCost;
 
-        if (unlockText != null)
-            unlockText.text = IsAllUnlocked
-                ? "Semua sampah terbuka"
-                : "Sampah baru\n$" + unlockCosts[unlockedTypes - 1];
-
         if (upgradeButton != null)
             upgradeButton.interactable = !IsMaxLevel && money >= UpgradeCost;
 
-        if (unlockButton != null)
-            unlockButton.interactable = !IsAllUnlocked && money >= unlockCosts[unlockedTypes - 1];
+        if (chanceUpgrades == null) return;
+        foreach (ChanceUpgrade u in chanceUpgrades)
+        {
+            if (u.text != null)
+                u.text.text = u.IsMax
+                    ? u.label + " " + u.Percent + "% (MAX)"
+                    : u.label + " " + u.Percent + "%\nUpgrade: $" + u.Cost;
+
+            if (u.button != null)
+                u.button.interactable = !u.IsMax && money >= u.Cost;
+        }
+        if (capacityText != null)
+            capacityText.text = IsCapacityMax
+                ? "Meja " + MaxTrash + " (MAX)"
+                : "Meja " + MaxTrash + "\nUpgrade: $" + CapacityCost;
+
+        if (capacityButton != null)
+            capacityButton.interactable = !IsCapacityMax && money >= CapacityCost;
     }
 }
