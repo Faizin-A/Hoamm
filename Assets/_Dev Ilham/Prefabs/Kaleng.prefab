@@ -143,6 +143,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6097653971790d34abe5351f687a2444, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  hitSound: {fileID: 8300000, guid: 143ad39300fa5ab44a6d2cbfe43f9d7e, type: 3}
+  destroySound: {fileID: 8300000, guid: 3a156ffe486d82c4897268e7bb7f9169, type: 3}
   value: 1
   maxHealth: 10
   damageSprites:

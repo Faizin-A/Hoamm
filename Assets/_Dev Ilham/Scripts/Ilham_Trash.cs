@@ -5,6 +5,10 @@ public class Trash : MonoBehaviour
 {
     public static int Count;
 
+    [Header("Suara")]
+    public AudioClip hitSound;       // tiap pukulan, opsional
+    public AudioClip destroySound;   // saat hancur
+
     [Header("Nilai & Health")]
     public int value = 1;
     public int maxHealth = 3;
@@ -65,22 +69,23 @@ public class Trash : MonoBehaviour
     }
 
     void TakeHit()
+{
+    health -= GameManager.Instance.Damage;
+
+    if (health <= 0)
     {
-        health -= GameManager.Instance.Damage;
-
-        if (health <= 0)
-        {
-            GameManager.Instance.AddMoney(value);
-            Destroy(gameObject);
-            return;
-        }
-
-        UpdateSprite();
-
-        if (punchRoutine != null) StopCoroutine(punchRoutine);
-        punchRoutine = StartCoroutine(Punch());
+        Ilham_AudioManager.Sfx(destroySound);
+        GameManager.Instance.AddMoney(value);
+        Destroy(gameObject);
+        return;
     }
 
+    Ilham_AudioManager.Sfx(hitSound);
+    UpdateSprite();
+
+    if (punchRoutine != null) StopCoroutine(punchRoutine);
+    punchRoutine = StartCoroutine(Punch());
+}
     void UpdateSprite()
     {
         if (sr == null || damageSprites == null || damageSprites.Length == 0) return;

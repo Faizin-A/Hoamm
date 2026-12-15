@@ -29,6 +29,8 @@ public class ChanceUpgrade
     public TMP_Text moneyText;
     public TMP_Text upgradeText;
     public Button upgradeButton;
+    [Header("Suara")]
+    public AudioClip upgradeSound;
 
     [Header("Upgrade damage")]
     public int baseCost = 20;
@@ -52,7 +54,7 @@ public class ChanceUpgrade
     [Header("Upgrade peluang variasi sampah")]
     public ChanceUpgrade[] chanceUpgrades;
 
-    int money;
+    int money = 10000;
     int damageLevel;
 
     public int Damage => 1 + damageLevel * damagePerLevel;
@@ -76,6 +78,7 @@ public class ChanceUpgrade
 
         money -= cost;
         damageLevel++;
+        Ilham_AudioManager.Sfx(upgradeSound);
         UpdateUI();
     }
 
@@ -92,6 +95,7 @@ public class ChanceUpgrade
 
         money -= cost;
         u.level++;
+        Ilham_AudioManager.Sfx(upgradeSound);
         UpdateUI();
     }
 
@@ -103,6 +107,7 @@ public class ChanceUpgrade
 
         money -= cost;
         capacityLevel++;
+        Ilham_AudioManager.Sfx(upgradeSound);
         UpdateUI();
     }
 

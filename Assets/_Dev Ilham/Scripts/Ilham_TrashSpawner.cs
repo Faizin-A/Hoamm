@@ -5,6 +5,8 @@ public class TrashSpawner : MonoBehaviour
     public GameObject[] trashPrefabs;
     public SpriteRenderer table;
     public Transform spawnPoint;
+    public AudioClip fullSound;   // suara saat meja penuh (opsional)
+    public AudioClip pressSound;
 
     [Header("Area mendarat (dihitung dari titik tengah Table)")]
     public Vector2 areaOffset = new Vector2(0f, 0.1f);
@@ -16,13 +18,20 @@ public class TrashSpawner : MonoBehaviour
     float nextTime;
 
     void OnMouseDown()
-    {
-        if (Time.time < nextTime) return;
-        if (Trash.Count >= GameManager.Instance.MaxTrash) return;
-        nextTime = Time.time + cooldown;
+{
+    if (Time.time < nextTime) return;
+    nextTime = Time.time + cooldown;
 
-        Spawn();
+    if (Trash.Count >= GameManager.Instance.MaxTrash)
+    {
+        // meja penuh: pakai suara khusus, atau suara tekan kalau slotnya kosong
+        Ilham_AudioManager.Sfx(fullSound != null ? fullSound : pressSound);
+        return;
     }
+
+    Ilham_AudioManager.Sfx(pressSound);
+    Spawn();
+}
 
     void Spawn()
     {
