@@ -29,6 +29,9 @@ public class ChanceUpgrade
     public TMP_Text moneyText;
     public TMP_Text upgradeText;
     public Button upgradeButton;
+    
+    [Header("Efek")]
+    public Transform trashBin;
     [Header("Suara")]
     public AudioClip upgradeSound;
 

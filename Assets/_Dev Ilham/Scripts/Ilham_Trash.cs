@@ -15,6 +15,9 @@ public class Trash : MonoBehaviour
 
     [Header("Sprite per tahap (utuh -> rusak -> hancur)")]
     public Sprite[] damageSprites;
+    [Header("Efek")]
+    public GameObject destroyEffect;   // partikel saat hancur
+    public GameObject hitEffect;       // partikel kecil tiap pukulan (opsional)
 
     [Header("Efek jatuh")]
     public float fallTime = 0.5f;
@@ -73,12 +76,22 @@ public class Trash : MonoBehaviour
     health -= GameManager.Instance.Damage;
 
     if (health <= 0)
+{
+    if (destroyEffect != null)
     {
-        Ilham_AudioManager.Sfx(destroySound);
-        GameManager.Instance.AddMoney(value);
-        Destroy(gameObject);
-        return;
+        GameObject fx = Instantiate(destroyEffect, transform.position, Quaternion.identity);
+        var fly = fx.GetComponent<Ilham_ParticleToTarget>();
+        if (fly != null) fly.target = GameManager.Instance.trashBin;
     }
+
+    Ilham_AudioManager.Sfx(destroySound);
+    GameManager.Instance.AddMoney(value);
+    Destroy(gameObject);
+    return;
+}
+
+    if (hitEffect != null)
+        Instantiate(hitEffect, transform.position, Quaternion.identity);
 
     Ilham_AudioManager.Sfx(hitSound);
     UpdateSprite();
