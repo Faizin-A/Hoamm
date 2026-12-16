@@ -137,4 +137,7 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/TopDownEngine/ThirdParty/MoreMountains/MMTools/Demos/MMSceneLoading/MMSceneLoadingDemoSceneB.unity
     guid: 352d34cac2435634fb99618d19a3929c
+  - enabled: 1
+    path: Assets/_Dev Gilang/Game/Scenes/KolaDungeon.unity
+    guid: 9d33786d4c6740e40a0329446cc22442
   m_configObjects: {}

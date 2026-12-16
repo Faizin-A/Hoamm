@@ -1,0 +1,194 @@
+# Dependency Report - KoalaDungeon 1
+
+Total aset non-script yang dipakai: 182
+
+## Assets/_Dev Gilang/Game (5)
+- Assets/_Dev Gilang/Game/Prefabs/KoalaCameras --------------------------------------------------------.prefab
+- Assets/_Dev Gilang/Game/Prefabs/KoalaMC.prefab
+- Assets/_Dev Gilang/Game/Prefabs/KoalaSword.prefab
+- Assets/_Dev Gilang/Game/Prefabs/MetalKeyPicker 1.prefab
+- Assets/_Dev Gilang/Game/Scenes/KolaDungeon.unity
+
+## Assets/TopDownEngine/Common (3)
+- Assets/TopDownEngine/Common/Prefabs/GUI/MMFaderRound.prefab
+- Assets/TopDownEngine/Common/Sprites/ButtonPromptBackground.png
+- Assets/TopDownEngine/Common/Sprites/Materials/ButtonPromptBackground.mat
+
+## Assets/TopDownEngine/Demos (122)
+- Assets/TopDownEngine/Demos/Koala2D/Animations/KoalaAnimatorController.controller
+- Assets/TopDownEngine/Demos/Koala2D/Animations/KoalaCoin.anim
+- Assets/TopDownEngine/Demos/Koala2D/Animations/KoalaCoinAnimatorController.controller
+- Assets/TopDownEngine/Demos/Koala2D/Animations/KoalaDamage.anim
+- Assets/TopDownEngine/Demos/Koala2D/Animations/KoalaDead.anim
+- Assets/TopDownEngine/Demos/Koala2D/Animations/KoalaDungeonPotAnimatorController.controller
+- Assets/TopDownEngine/Demos/Koala2D/Animations/KoalaDungeonPotDeath.anim
+- Assets/TopDownEngine/Demos/Koala2D/Animations/KoalaDungeonPotIdle.anim
+- Assets/TopDownEngine/Demos/Koala2D/Animations/KoalaDungeonTorches.anim
+- Assets/TopDownEngine/Demos/Koala2D/Animations/KoalaDungeonTorchesAnimatorController.controller
+- Assets/TopDownEngine/Demos/Koala2D/Animations/KoalaFallingDownHole.anim
+- Assets/TopDownEngine/Demos/Koala2D/Animations/KoalaHealth.anim
+- Assets/TopDownEngine/Demos/Koala2D/Animations/KoalaHealthAnimatorController.controller
+- Assets/TopDownEngine/Demos/Koala2D/Animations/KoalaIdle.anim
+- Assets/TopDownEngine/Demos/Koala2D/Animations/KoalaJump.anim
+- Assets/TopDownEngine/Demos/Koala2D/Animations/KoalaNinjaAnimatorController.overrideController
+- Assets/TopDownEngine/Demos/Koala2D/Animations/KoalaNinjaDamage.anim
+- Assets/TopDownEngine/Demos/Koala2D/Animations/KoalaNinjaDead.anim
+- Assets/TopDownEngine/Demos/Koala2D/Animations/KoalaNinjaFalling.anim
+- Assets/TopDownEngine/Demos/Koala2D/Animations/KoalaNinjaIdle.anim
+- Assets/TopDownEngine/Demos/Koala2D/Animations/KoalaNinjaRun.anim
+- Assets/TopDownEngine/Demos/Koala2D/Animations/KoalaNinjaSwordAnimatorController.controller
+- Assets/TopDownEngine/Demos/Koala2D/Animations/KoalaNinjaSwordIdle.anim
+- Assets/TopDownEngine/Demos/Koala2D/Animations/KoalaNinjaSwordSlash.anim
+- Assets/TopDownEngine/Demos/Koala2D/Animations/KoalaPickup.anim
+- Assets/TopDownEngine/Demos/Koala2D/Animations/KoalaPickupAnimatorController.controller
+- Assets/TopDownEngine/Demos/Koala2D/Animations/KoalaPickupShadow.anim
+- Assets/TopDownEngine/Demos/Koala2D/Animations/KoalaPickupsShadow1.controller
+- Assets/TopDownEngine/Demos/Koala2D/Animations/KoalaSwordAnimatorController.controller
+- Assets/TopDownEngine/Demos/Koala2D/Animations/KoalaSwordIdle.anim
+- Assets/TopDownEngine/Demos/Koala2D/Animations/KoalaSwordSlash1.anim
+- Assets/TopDownEngine/Demos/Koala2D/Animations/KoalaSwordSlash2.anim
+- Assets/TopDownEngine/Demos/Koala2D/Animations/KoalaSwordSlash3.anim
+- Assets/TopDownEngine/Demos/Koala2D/Animations/KoalaWalking.anim
+- Assets/TopDownEngine/Demos/Koala2D/Materials/KoalaCollectionExplosionBlueMaterial.mat
+- Assets/TopDownEngine/Demos/Koala2D/Materials/KoalaCollectionExplosionRedMaterial.mat
+- Assets/TopDownEngine/Demos/Koala2D/Materials/KoalaCollectionExplosionYellowMaterial.mat
+- Assets/TopDownEngine/Demos/Koala2D/Materials/KoalaPixelDustMaterial.mat
+- Assets/TopDownEngine/Demos/Koala2D/Prefabs/AI/KoalaNinjaSwordMaster.prefab
+- Assets/TopDownEngine/Demos/Koala2D/Prefabs/Camera/KoalaCinemachineCamera2D Profile.asset
+- Assets/TopDownEngine/Demos/Koala2D/Prefabs/Effects/KoalaCollectionExplosionBlue.prefab
+- Assets/TopDownEngine/Demos/Koala2D/Prefabs/Effects/KoalaCollectionExplosionRed.prefab
+- Assets/TopDownEngine/Demos/Koala2D/Prefabs/Effects/KoalaCollectionExplosionYellow.prefab
+- Assets/TopDownEngine/Demos/Koala2D/Prefabs/Effects/KoalaLootExplosion.prefab
+- Assets/TopDownEngine/Demos/Koala2D/Prefabs/ItemPickers/KoalaCoinPicker.prefab
+- Assets/TopDownEngine/Demos/Koala2D/Prefabs/ItemPickers/KoalaGunAmmoPicker.prefab
+- Assets/TopDownEngine/Demos/Koala2D/Prefabs/ItemPickers/KoalaHealth.prefab
+- Assets/TopDownEngine/Demos/Koala2D/Prefabs/ItemPickers/KoalaShotgunAmmoPicker.prefab
+- Assets/TopDownEngine/Demos/Koala2D/Prefabs/ItemPickers/MetalKeyPicker.prefab
+- Assets/TopDownEngine/Demos/Koala2D/Prefabs/Loot/KoalaDungeonLootTable.asset
+- Assets/TopDownEngine/Demos/Koala2D/Prefabs/Props/KoalaDungeonPot.prefab
+- Assets/TopDownEngine/Demos/Koala2D/Prefabs/Props/KoalaDungeonTorch.prefab
+- Assets/TopDownEngine/Demos/Koala2D/Prefabs/Weapons/Reticles/KoalaUIReticle.prefab
+- Assets/TopDownEngine/Demos/Koala2D/Prefabs/Weapons/Weapons/KoalaNinjaSword.prefab
+- Assets/TopDownEngine/Demos/Koala2D/Resources/Items/KoalaCoin.asset
+- Assets/TopDownEngine/Demos/Koala2D/Resources/Items/KoalaGunAmmo.asset
+- Assets/TopDownEngine/Demos/Koala2D/Resources/Items/KoalaHealth.asset
+- Assets/TopDownEngine/Demos/Koala2D/Resources/Items/KoalaMetalKey.asset
+- Assets/TopDownEngine/Demos/Koala2D/Resources/Items/KoalaShotgunAmmo.asset
+- Assets/TopDownEngine/Demos/Koala2D/Sounds/KoalaBackgroundMusic2.wav
+- Assets/TopDownEngine/Demos/Koala2D/Sounds/KoalaDash.ogg
+- Assets/TopDownEngine/Demos/Koala2D/Sounds/KoalaHurt1.ogg
+- Assets/TopDownEngine/Demos/Koala2D/Sounds/KoalaHurt2.ogg
+- Assets/TopDownEngine/Demos/Koala2D/Sounds/KoalaHurt3.wav
+- Assets/TopDownEngine/Demos/Koala2D/Sounds/KoalaJump.wav
+- Assets/TopDownEngine/Demos/Koala2D/Sounds/KoalaLocked.ogg
+- Assets/TopDownEngine/Demos/Koala2D/Sounds/KoalaLoot.wav
+- Assets/TopDownEngine/Demos/Koala2D/Sounds/KoalaPot.wav
+- Assets/TopDownEngine/Demos/Koala2D/Sounds/KoalaSteps1.ogg
+- Assets/TopDownEngine/Demos/Koala2D/Sounds/KoalaSteps2.ogg
+- Assets/TopDownEngine/Demos/Koala2D/Sounds/KoalaSword1.wav
+- Assets/TopDownEngine/Demos/Koala2D/Sounds/KoalaSword2.wav
+- Assets/TopDownEngine/Demos/Koala2D/Sounds/KoalaSword3.wav
+- Assets/TopDownEngine/Demos/Koala2D/Sprites/Dungeon/KoalaCoin.png
+- Assets/TopDownEngine/Demos/Koala2D/Sprites/Dungeon/KoalaDungeonDoors.png
+- Assets/TopDownEngine/Demos/Koala2D/Sprites/Dungeon/KoalaDungeonGroundBeige.png
+- Assets/TopDownEngine/Demos/Koala2D/Sprites/Dungeon/KoalaDungeonGroundGrey.png
+- Assets/TopDownEngine/Demos/Koala2D/Sprites/Dungeon/KoalaDungeonGroundOrange.png
+- Assets/TopDownEngine/Demos/Koala2D/Sprites/Dungeon/KoalaDungeonPot.png
+- Assets/TopDownEngine/Demos/Koala2D/Sprites/Dungeon/KoalaDungeonTorches.png
+- Assets/TopDownEngine/Demos/Koala2D/Sprites/Dungeon/KoalaDungeonWalls.png
+- Assets/TopDownEngine/Demos/Koala2D/Sprites/Dungeon/KoalaPixelDust.png
+- Assets/TopDownEngine/Demos/Koala2D/Sprites/Koala/KoalaDamage.png
+- Assets/TopDownEngine/Demos/Koala2D/Sprites/Koala/KoalaDead.png
+- Assets/TopDownEngine/Demos/Koala2D/Sprites/Koala/KoalaFalling.png
+- Assets/TopDownEngine/Demos/Koala2D/Sprites/Koala/KoalaIdle.png
+- Assets/TopDownEngine/Demos/Koala2D/Sprites/Koala/KoalaJump.png
+- Assets/TopDownEngine/Demos/Koala2D/Sprites/Koala/KoalaRun.png
+- Assets/TopDownEngine/Demos/Koala2D/Sprites/Koala/KoalaSwordIdle.png
+- Assets/TopDownEngine/Demos/Koala2D/Sprites/Koala/KoalaSwordSlash1.png
+- Assets/TopDownEngine/Demos/Koala2D/Sprites/Koala/KoalaSwordSlash2.png
+- Assets/TopDownEngine/Demos/Koala2D/Sprites/Koala/KoalaSwordSlash3.png
+- Assets/TopDownEngine/Demos/Koala2D/Sprites/Ninja/KoalaNinja_Falling.png
+- Assets/TopDownEngine/Demos/Koala2D/Sprites/Ninja/KoalaNinjaDamage.png
+- Assets/TopDownEngine/Demos/Koala2D/Sprites/Ninja/KoalaNinjaDead.png
+- Assets/TopDownEngine/Demos/Koala2D/Sprites/Ninja/KoalaNinjaIdle.png
+- Assets/TopDownEngine/Demos/Koala2D/Sprites/Ninja/KoalaNinjaRun.png
+- Assets/TopDownEngine/Demos/Koala2D/Sprites/Ninja/KoalaNinjaSwordIdle.png
+- Assets/TopDownEngine/Demos/Koala2D/Sprites/Ninja/KoalaNinjaSwordSlash.png
+- Assets/TopDownEngine/Demos/Koala2D/Sprites/UI/KoalaGUI.png
+- Assets/TopDownEngine/Demos/Koala2D/Sprites/UI/KoalaHealth.png
+- Assets/TopDownEngine/Demos/Koala2D/Sprites/Weapons/KoalaItems.png
+- Assets/TopDownEngine/Demos/Koala2D/Sprites/Weapons/KoalaPickups.png
+- Assets/TopDownEngine/Demos/Koala2D/Tiles/KoalaDungeonGroundBeigeCheckersDarkTiles.asset
+- Assets/TopDownEngine/Demos/Koala2D/Tiles/KoalaDungeonGroundBeigeCheckersLightTiles.asset
+- Assets/TopDownEngine/Demos/Koala2D/Tiles/KoalaDungeonGroundBeigeTiles.asset
+- Assets/TopDownEngine/Demos/Koala2D/Tiles/KoalaDungeonGroundGreyCheckersDarkTiles.asset
+- Assets/TopDownEngine/Demos/Koala2D/Tiles/KoalaDungeonGroundGreyCheckersLightTiles.asset
+- Assets/TopDownEngine/Demos/Koala2D/Tiles/KoalaDungeonGroundGreyStairsTiles.asset
+- Assets/TopDownEngine/Demos/Koala2D/Tiles/KoalaDungeonGroundGreyTiles.asset
+- Assets/TopDownEngine/Demos/Koala2D/Tiles/KoalaDungeonGroundOrangeCheckersDarkTiles.asset
+- Assets/TopDownEngine/Demos/Koala2D/Tiles/KoalaDungeonGroundOrangeCheckersLightTiles.asset
+- Assets/TopDownEngine/Demos/Koala2D/Tiles/KoalaDungeonGroundOrangeTiles.asset
+- Assets/TopDownEngine/Demos/Koala2D/Tiles/KoalaDungeonWallsTiles.asset
+- Assets/TopDownEngine/Demos/Loft3D/Materials/LoftCollectionExplosionMaterial.mat
+- Assets/TopDownEngine/Demos/Loft3D/Materials/LoftPotExplosionMaterial.mat
+- Assets/TopDownEngine/Demos/Loft3D/Sounds/LoftBump.wav
+- Assets/TopDownEngine/Demos/Loft3D/Sounds/LoftCoin.wav
+- Assets/TopDownEngine/Demos/Loft3D/Sounds/LoftReload.wav
+- Assets/TopDownEngine/Demos/Loft3D/Sounds/LoftSpoon.wav
+- Assets/TopDownEngine/Demos/Loft3D/Sounds/LoftSwoosh.wav
+- Assets/TopDownEngine/Demos/Loft3D/Sprites/LoftReticle.png
+
+## Assets/TopDownEngine/ThirdParty (52)
+- Assets/TopDownEngine/ThirdParty/MoreMountains/InventoryEngine/Demos/PixelRogue/Sprites/Adventurer.png
+- Assets/TopDownEngine/ThirdParty/MoreMountains/InventoryEngine/Demos/PixelRogue/Sprites/AdventurerItems.png
+- Assets/TopDownEngine/ThirdParty/MoreMountains/InventoryEngine/Demos/PixelRogue/Sprites/PixelInventoryBg.png
+- Assets/TopDownEngine/ThirdParty/MoreMountains/InventoryEngine/Demos/PixelRogue/Sprites/PixelInventoryButtons.png
+- Assets/TopDownEngine/ThirdParty/MoreMountains/InventoryEngine/Demos/PixelRogue/Sprites/PixelInventoryDetailsBg.png
+- Assets/TopDownEngine/ThirdParty/MoreMountains/InventoryEngine/Demos/PixelRogue/Sprites/PixelInventorySelectorIdle.anim
+- Assets/TopDownEngine/ThirdParty/MoreMountains/InventoryEngine/Demos/PixelRogue/Sprites/PixelInventorySlots.png
+- Assets/TopDownEngine/ThirdParty/MoreMountains/InventoryEngine/Demos/PixelRogue/Sprites/Selection.controller
+- Assets/TopDownEngine/ThirdParty/MoreMountains/InventoryEngine/InventoryEngine/Fonts/pixel.ttf
+- Assets/TopDownEngine/ThirdParty/MoreMountains/InventoryEngine/InventoryEngine/Sounds/DefaultSounds/ClickWav.wav
+- Assets/TopDownEngine/ThirdParty/MoreMountains/InventoryEngine/InventoryEngine/Sounds/DefaultSounds/CloseWav.wav
+- Assets/TopDownEngine/ThirdParty/MoreMountains/InventoryEngine/InventoryEngine/Sounds/DefaultSounds/DropWav.wav
+- Assets/TopDownEngine/ThirdParty/MoreMountains/InventoryEngine/InventoryEngine/Sounds/DefaultSounds/EquipWav.wav
+- Assets/TopDownEngine/ThirdParty/MoreMountains/InventoryEngine/InventoryEngine/Sounds/DefaultSounds/ErrorWav.wav
+- Assets/TopDownEngine/ThirdParty/MoreMountains/InventoryEngine/InventoryEngine/Sounds/DefaultSounds/MoveWav.wav
+- Assets/TopDownEngine/ThirdParty/MoreMountains/InventoryEngine/InventoryEngine/Sounds/DefaultSounds/OpenWav.wav
+- Assets/TopDownEngine/ThirdParty/MoreMountains/InventoryEngine/InventoryEngine/Sounds/DefaultSounds/SelectWav.wav
+- Assets/TopDownEngine/ThirdParty/MoreMountains/InventoryEngine/InventoryEngine/Sounds/DefaultSounds/UseWav.wav
+- Assets/TopDownEngine/ThirdParty/MoreMountains/MMInterface/Common/Animations/Buttons/Animations/DefaultPlaceholders/MMI_ButtonDisabled.anim
+- Assets/TopDownEngine/ThirdParty/MoreMountains/MMInterface/Common/Animations/Buttons/Animations/DefaultPlaceholders/MMI_ButtonIdle.anim
+- Assets/TopDownEngine/ThirdParty/MoreMountains/MMInterface/Common/Animations/Buttons/Animations/DefaultPlaceholders/MMI_ButtonPressed.anim
+- Assets/TopDownEngine/ThirdParty/MoreMountains/MMInterface/Common/Animations/Buttons/Animations/DefaultPlaceholders/MMI_ButtonPressedFirstTime.anim
+- Assets/TopDownEngine/ThirdParty/MoreMountains/MMInterface/Common/Animations/Buttons/Animations/DefaultPlaceholders/MMI_ButtonReleased.anim
+- Assets/TopDownEngine/ThirdParty/MoreMountains/MMInterface/Common/Animations/Buttons/Animations/MMI_ButtonCloser.anim
+- Assets/TopDownEngine/ThirdParty/MoreMountains/MMInterface/Common/Animations/Buttons/Animators/ButtonAnimatorMasterOneTime.controller
+- Assets/TopDownEngine/ThirdParty/MoreMountains/MMInterface/Common/Animations/Buttons/Animators/ButtonAnimatorOneTimeCloser.overrideController
+- Assets/TopDownEngine/ThirdParty/MoreMountains/MMInterface/Common/Sounds/Success1.wav
+- Assets/TopDownEngine/ThirdParty/MoreMountains/MMInterface/Styles/Mini/Fonts/Lato/Lato-Black.ttf
+- Assets/TopDownEngine/ThirdParty/MoreMountains/MMInterface/Styles/Mini/Fonts/Lato/Lato-BlackItalic.ttf
+- Assets/TopDownEngine/ThirdParty/MoreMountains/MMInterface/Styles/Mini/Fonts/Lato/Lato-Bold.ttf
+- Assets/TopDownEngine/ThirdParty/MoreMountains/MMInterface/Styles/Mini/Fonts/Lato/Lato-HairlineItalic.ttf
+- Assets/TopDownEngine/ThirdParty/MoreMountains/MMInterface/Styles/Mini/Fonts/Lato/Lato-Heavy.ttf
+- Assets/TopDownEngine/ThirdParty/MoreMountains/MMInterface/Styles/Mini/Fonts/Lato/Lato-Light.ttf
+- Assets/TopDownEngine/ThirdParty/MoreMountains/MMInterface/Styles/Mini/Fonts/Lato/Lato-LightItalic.ttf
+- Assets/TopDownEngine/ThirdParty/MoreMountains/MMInterface/Styles/Mini/Fonts/Lato/Lato-Semibold.ttf
+- Assets/TopDownEngine/ThirdParty/MoreMountains/MMInterface/Styles/Mini/Fonts/Lato/Lato-SemiboldItalic.ttf
+- Assets/TopDownEngine/ThirdParty/MoreMountains/MMInterface/Styles/Mini/Fonts/Lato/Lato-Thin.ttf
+- Assets/TopDownEngine/ThirdParty/MoreMountains/MMInterface/Styles/Mini/Sprites/RoundedCorners10Filled.png
+- Assets/TopDownEngine/ThirdParty/MoreMountains/MMInterface/Styles/Mini/Sprites/RoundedCorners10Stroke5.png
+- Assets/TopDownEngine/ThirdParty/MoreMountains/MMTools/Demos/MMControls/Sprites/MMControlsDemoSpritesheet.png
+- Assets/TopDownEngine/ThirdParty/MoreMountains/MMTools/Demos/MMTween/Fonts/Lato/SDF/Lato-Black SDF.asset
+- Assets/TopDownEngine/ThirdParty/MoreMountains/MMTools/Tools/MMAchievements/Fonts/orange kid.ttf
+- Assets/TopDownEngine/ThirdParty/MoreMountains/MMTools/Tools/MMAchievements/Prefabs/AchievementDisplay.prefab
+- Assets/TopDownEngine/ThirdParty/MoreMountains/MMTools/Tools/MMAchievements/Sprites/AchievementBackground.png
+- Assets/TopDownEngine/ThirdParty/MoreMountains/MMTools/Tools/MMAchievements/Sprites/AchievementBackgroundUnlocked.png
+- Assets/TopDownEngine/ThirdParty/MoreMountains/MMTools/Tools/MMAchievements/Sprites/AchievementIcon.png
+- Assets/TopDownEngine/ThirdParty/MoreMountains/MMTools/Tools/MMAudio/MMSoundManager/Settings/MMSoundManagerAudioMixer.mixer
+- Assets/TopDownEngine/ThirdParty/MoreMountains/MMTools/Tools/MMAudio/MMSoundManager/Settings/MMSoundManagerSettings.asset
+- Assets/TopDownEngine/ThirdParty/MoreMountains/MMTools/Tools/MMGUI/Materials/MMFaderRoundMaterialMask.mat
+- Assets/TopDownEngine/ThirdParty/MoreMountains/MMTools/Tools/MMGUI/Materials/MMFaderRoundMaterialMasked.mat
+- Assets/TopDownEngine/ThirdParty/MoreMountains/MMTools/Tools/MMGUI/Sprites/MMFaderRoundMask.png
+- Assets/TopDownEngine/ThirdParty/TextMesh Pro/Resources/Shaders/TMP_SDF.shader
+

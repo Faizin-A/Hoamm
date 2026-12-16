@@ -14,7 +14,7 @@ using UnityEngine.Tilemaps;
 public static class DevGilangConsolidate
 {
     const string Root = "Assets/_Dev Gilang/Game";
-    const string ScenePath = Root + "/Scenes/KoalaDungeon 1.unity";
+    const string ScenePath = Root + "/Scenes/KolaDungeon.unity";
     const string Dest = Root + "/Assets";
 
     // folder yang tidak boleh dipindah (dimuat lewat path / bagian engine)

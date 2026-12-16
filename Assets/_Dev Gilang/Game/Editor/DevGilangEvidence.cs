@@ -12,7 +12,7 @@ using UnityEngine;
 public static class DevGilangEvidence
 {
     const string Root = "Assets/_Dev Gilang/Game";
-    const string ScenePath = Root + "/Scenes/KoalaDungeon 1.unity";
+    const string ScenePath = Root + "/Scenes/KolaDungeon.unity";
 
     static List<string> GetDeps()
     {
