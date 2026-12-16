@@ -6,6 +6,15 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/Scenes/MainMenuPMI.unity
+    guid: 8f668839f28caa14990c7402f5b32343
+  - enabled: 1
+    path: Assets/_Dev Dito/Scenes/Gameplay.unity
+    guid: 68c8b5faf2db36048ae92ace9571a714
+  - enabled: 1
+    path: Assets/Scenes/LoadingScene.unity
+    guid: b6d3f36bc4bd69a49802fb7b84535708
+  - enabled: 1
     path: Assets/TopDownEngine/Demos/StartScreen/StartScreen.unity
     guid: 52360e1567e3fee418407abdfd132d73
   - enabled: 1
@@ -137,4 +146,7 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/TopDownEngine/ThirdParty/MoreMountains/MMTools/Demos/MMSceneLoading/MMSceneLoadingDemoSceneB.unity
     guid: 352d34cac2435634fb99618d19a3929c
+  - enabled: 1
+    path: Assets/_Dev Gilang/Game/Scenes/KolaDungeon.unity
+    guid: 9d33786d4c6740e40a0329446cc22442
   m_configObjects: {}
