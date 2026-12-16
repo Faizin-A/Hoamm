@@ -67,6 +67,7 @@ public class Trash : MonoBehaviour
 
     void OnMouseDown()
     {
+        if (Ilham_MenuManager.Paused) return;
         if (!landed) return;
         TakeHit();
     }

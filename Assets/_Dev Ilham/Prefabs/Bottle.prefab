@@ -151,5 +151,8 @@ MonoBehaviour:
   - {fileID: 21300000, guid: d36c4d7eacb8a6849a1dd92b16e0d94c, type: 3}
   - {fileID: 21300000, guid: 72a9cff8ed05f8a428ff1e3b225f94a1, type: 3}
   - {fileID: 21300000, guid: 20d6b3f4ce511ed49ad9db83fcc97ec4, type: 3}
+  destroyEffect: {fileID: 234321992034518360, guid: 5e4b99d1c8d24af4ab013ed284c92fdc,
+    type: 3}
+  hitEffect: {fileID: 0}
   fallTime: 0.5
   startScale: 1.6

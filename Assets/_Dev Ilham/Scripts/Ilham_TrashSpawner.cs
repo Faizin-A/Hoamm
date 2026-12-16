@@ -19,6 +19,7 @@ public class TrashSpawner : MonoBehaviour
 
     void OnMouseDown()
 {
+    if (Ilham_MenuManager.Paused) return;
     if (Time.time < nextTime) return;
     nextTime = Time.time + cooldown;
 

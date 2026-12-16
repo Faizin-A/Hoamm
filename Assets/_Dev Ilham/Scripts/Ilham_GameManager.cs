@@ -83,6 +83,7 @@ public class ChanceUpgrade
         damageLevel++;
         Ilham_AudioManager.Sfx(upgradeSound);
         UpdateUI();
+        CheckEnding();
     }
 
     // dipanggil tombol; i = nomor di daftar Chance Upgrades (0, 1, ...)
@@ -100,6 +101,7 @@ public class ChanceUpgrade
         u.level++;
         Ilham_AudioManager.Sfx(upgradeSound);
         UpdateUI();
+        CheckEnding();
     }
 
     public void BuyCapacityUpgrade()
@@ -112,6 +114,7 @@ public class ChanceUpgrade
         capacityLevel++;
         Ilham_AudioManager.Sfx(upgradeSound);
         UpdateUI();
+        CheckEnding();
     }
 
     // dipanggil spawner: mengembalikan nomor prefab yang akan keluar
@@ -174,5 +177,23 @@ public class ChanceUpgrade
 
         if (capacityButton != null)
             capacityButton.interactable = !IsCapacityMax && money >= CapacityCost;
+    }
+
+    bool endingShown;
+
+    bool AllUpgradesDone()
+    {
+        if (!IsMaxLevel || !IsCapacityMax) return false;
+        if (chanceUpgrades != null)
+            foreach (ChanceUpgrade u in chanceUpgrades)
+                if (!u.IsMax) return false;
+        return true;
+    }
+
+    void CheckEnding()
+    {
+        if (endingShown || !AllUpgradesDone()) return;
+        endingShown = true;   // hanya muncul satu kali
+        if (Ilham_MenuManager.Instance != null) Ilham_MenuManager.Instance.ShowEnding();
     }
 }

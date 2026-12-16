@@ -3,11 +3,11 @@ using UnityEngine;
 [RequireComponent(typeof(ParticleSystem))]
 public class Ilham_ParticleToTarget : MonoBehaviour
 {
-    public Transform target;            // tempat sampah, diisi saat efek dimunculkan
-    public float scatterTime = 0.25f;   // waktu memencar dulu sebelum tersedot
-    public float flySpeed = 4f;         // kecepatan menuju tong
-    public float pull = 8f;             // seberapa cepat arah berbelok ke tong
-    public float killDistance = 0.08f;  // jarak partikel dianggap sampai
+    public Transform target;
+    public float scatterTime = 0.25f;
+    public float flySpeed = 4f;
+    public float pull = 8f;
+    public float killDistance = 0.08f;
 
     ParticleSystem ps;
     ParticleSystem.Particle[] particles;
@@ -34,7 +34,7 @@ public class Ilham_ParticleToTarget : MonoBehaviour
 
             if (to.magnitude < killDistance)
             {
-                particles[i].remainingLifetime = 0f;   // sampai: hilang
+                particles[i].remainingLifetime = 0f;
                 continue;
             }
 

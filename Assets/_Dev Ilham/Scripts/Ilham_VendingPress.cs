@@ -19,6 +19,7 @@ public class VendingPress : MonoBehaviour
 
     void OnMouseDown()
     {
+        if (Ilham_MenuManager.Paused) return;
         if (routine != null)
         {
             StopCoroutine(routine);
