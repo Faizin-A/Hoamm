@@ -2740,7 +2740,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 1
   m_Sprite: {fileID: 21300000, guid: 00c5c7d59f20ccf418c29f2846e12d92, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -4147,9 +4147,9 @@ SceneRoots:
   - {fileID: 1924075660}
   - {fileID: 898354926}
   - {fileID: 1094724745}
-  - {fileID: 33084271}
   - {fileID: 397554995}
   - {fileID: 554500334}
   - {fileID: 473925849}
-  - {fileID: 622566120}
   - {fileID: 1495805819}
+  - {fileID: 33084271}
+  - {fileID: 622566120}
