@@ -90,6 +90,27 @@ public class Dito_EnemyAI : MonoBehaviour
     public float walkSpeed = 2f;
     public float chaseSpeed = 4.5f;
 
+    [Header("Footsteps")]
+    [Tooltip("Jika kosong, memakai clip langkah jalan dari Dito_AudioManager.")]
+    public AudioClip walkFootstepSFX;
+
+    [Tooltip("Jika kosong, memakai clip langkah lari dari Dito_AudioManager.")]
+    public AudioClip runFootstepSFX;
+
+    [Range(0f, 1f)]
+    public float footstepVolume = 0.8f;
+
+    [Min(0.1f)]
+    [Tooltip("Jarak dekat suara masih terdengar penuh.")]
+    public float footstepMinDistance = 1f;
+
+    [Min(1f)]
+    [Tooltip("Di luar jarak ini suara langkah tidak terdengar.")]
+    public float footstepMaxDistance = 18f;
+
+    [Min(0f)]
+    public float footstepMovementThreshold = 0.15f;
+
     [Header("Patrol Path")]
     public List<EnemyPatrolPoint> patrolPoints =
         new List<EnemyPatrolPoint>();
@@ -188,6 +209,7 @@ public class Dito_EnemyAI : MonoBehaviour
     private float itemChaseStartTime;
     private Collider[] enemyColliders;
     private Dito_FPSController playerController;
+    private AudioSource footstepAudioSource;
 
     private NavMeshPath testPath;
 
@@ -208,6 +230,9 @@ public class Dito_EnemyAI : MonoBehaviour
     {
         Dito_PlayerInteractor.OnObjectThrown -= HandleThrownItem;
         Dito_NoiseSystem.OnNoise -= HandleNoise;
+
+        if (footstepAudioSource != null)
+            footstepAudioSource.Stop();
     }
 
     void Start()
@@ -240,6 +265,8 @@ public class Dito_EnemyAI : MonoBehaviour
                 playerController = player.GetComponentInParent<Dito_FPSController>();
         }
 
+        SetupFootstepAudio();
+
         testPath = new NavMeshPath();
 
         enemyColliders = GetComponentsInChildren<Collider>();
@@ -263,6 +290,8 @@ public class Dito_EnemyAI : MonoBehaviour
 
     void Update()
     {
+        UpdateEnemyFootsteps();
+
         if (isAttacking)
         {
             HandleAttack();
@@ -347,6 +376,93 @@ public class Dito_EnemyAI : MonoBehaviour
 
         UpdatePatrol();
         UpdateAnimation();
+    }
+
+    private void SetupFootstepAudio()
+    {
+        if (Dito_AudioManager.Instance != null)
+        {
+            if (walkFootstepSFX == null)
+                walkFootstepSFX = Dito_AudioManager.Instance.walkFootstepSFX;
+
+            if (runFootstepSFX == null)
+                runFootstepSFX = Dito_AudioManager.Instance.runFootstepSFX;
+        }
+
+        Transform audioChild = transform.Find("Enemy Footsteps Audio");
+        if (audioChild == null)
+        {
+            GameObject audioObject = new GameObject("Enemy Footsteps Audio");
+            audioChild = audioObject.transform;
+            audioChild.SetParent(transform, false);
+        }
+
+        footstepAudioSource = audioChild.GetComponent<AudioSource>();
+        if (footstepAudioSource == null)
+            footstepAudioSource = audioChild.gameObject.AddComponent<AudioSource>();
+
+        footstepAudioSource.playOnAwake = false;
+        footstepAudioSource.loop = true;
+        footstepAudioSource.spatialBlend = 1f;
+        footstepAudioSource.rolloffMode = AudioRolloffMode.Logarithmic;
+        footstepAudioSource.dopplerLevel = 0f;
+        footstepAudioSource.minDistance = footstepMinDistance;
+        footstepAudioSource.maxDistance = footstepMaxDistance;
+        footstepAudioSource.volume = 1f;
+    }
+
+    private void UpdateEnemyFootsteps()
+    {
+        if (footstepAudioSource == null)
+            return;
+
+        footstepAudioSource.minDistance = footstepMinDistance;
+        footstepAudioSource.maxDistance = Mathf.Max(footstepMinDistance + 0.1f, footstepMaxDistance);
+        footstepAudioSource.volume = 1f;
+
+        if (agent == null || !agent.enabled || !agent.isOnNavMesh)
+        {
+            StopEnemyFootsteps();
+            return;
+        }
+
+        bool isMoving = !agent.isStopped &&
+                        !isAttacking &&
+                        agent.velocity.sqrMagnitude >= footstepMovementThreshold * footstepMovementThreshold;
+
+        if (!isMoving)
+        {
+            StopEnemyFootsteps();
+            return;
+        }
+
+        bool isRunning = currentState == EnemyState.Chasing || agent.speed > walkSpeed * 1.2f;
+        AudioClip stepClip = isRunning && runFootstepSFX != null
+            ? runFootstepSFX
+            : walkFootstepSFX;
+
+        if (stepClip == null)
+        {
+            StopEnemyFootsteps();
+            return;
+        }
+
+        // Klip yang dipakai berisi rangkaian langkah. Putar sebagai loop selama
+        // enemy benar-benar bergerak, bukan mulai ulang klip di setiap interval.
+        if (footstepAudioSource.clip != stepClip || !footstepAudioSource.isPlaying)
+        {
+            footstepAudioSource.Stop();
+            footstepAudioSource.clip = stepClip;
+            footstepAudioSource.pitch = 1f;
+            footstepAudioSource.loop = true;
+            footstepAudioSource.Play();
+        }
+    }
+
+    private void StopEnemyFootsteps()
+    {
+        if (footstepAudioSource != null && footstepAudioSource.isPlaying)
+            footstepAudioSource.Stop();
     }
 
     // ==========================================
