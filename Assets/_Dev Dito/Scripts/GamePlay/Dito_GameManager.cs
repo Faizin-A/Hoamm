@@ -29,6 +29,9 @@ public class Dito_GameManager : MonoBehaviour
     private bool isPlayerCaught;
     private bool isGameClear;
 
+    public bool IsPlayerCaught => isPlayerCaught;
+    public bool IsGameClear => isGameClear;
+
     // Menyimpan warna gembok yang sudah berhasil dibuka.
     // Warna yang sama tidak akan dihitung dua kali.
     private HashSet<Dito_KeyColor> unlockedLockColors =
@@ -56,6 +59,9 @@ public class Dito_GameManager : MonoBehaviour
 
         SetupPanel(caughtPanel, ref caughtCanvasGroup);
         SetupPanel(gameClearPanel, ref gameClearCanvasGroup);
+
+        if (GetComponent<Dito_PauseManager>() == null)
+            gameObject.AddComponent<Dito_PauseManager>();
     }
 
     void SetupPanel(GameObject panel, ref CanvasGroup canvasGroup)

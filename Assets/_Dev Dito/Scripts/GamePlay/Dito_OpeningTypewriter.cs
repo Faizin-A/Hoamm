@@ -19,9 +19,12 @@ public class Dito_OpeningTypewriter : MonoBehaviour
     [Header("Fade Settings")]
     [SerializeField] private float fadeDuration = 2f;
 
+    private bool skipTyping;
+    private bool nextMessage;
+    private bool isTyping;
+
     private void Start()
     {
-        // Hentikan seluruh waktu gameplay selama opening
         Time.timeScale = 0f;
 
         openingPanel.alpha = 1f;
@@ -31,36 +34,63 @@ public class Dito_OpeningTypewriter : MonoBehaviour
         StartCoroutine(PlayOpening());
     }
 
+    private void Update()
+    {
+        if (!Input.GetKeyDown(KeyCode.Space))
+            return;
+
+        if (isTyping)
+        {
+            skipTyping = true;
+        }
+        else
+        {
+            nextMessage = true;
+        }
+    }
+
     private IEnumerator PlayOpening()
     {
         foreach (string message in messages)
         {
+            skipTyping = false;
+            nextMessage = false;
+
             yield return StartCoroutine(TypeMessage(message));
 
-            yield return new WaitForSecondsRealtime(delayBetweenMessages);
+            // Tunggu SPACE untuk melanjutkan
+            while (!nextMessage)
+                yield return null;
         }
 
-        // Fade out panel hitam
         yield return StartCoroutine(FadeOut());
 
         openingPanel.gameObject.SetActive(false);
-
         openingPanel.interactable = false;
         openingPanel.blocksRaycasts = false;
 
-        // Lanjutkan gameplay setelah opening selesai
         Time.timeScale = 1f;
     }
 
     private IEnumerator TypeMessage(string message)
     {
+        isTyping = true;
         openingText.text = "";
 
         foreach (char character in message)
         {
+            if (skipTyping)
+            {
+                openingText.text = message;
+                break;
+            }
+
             openingText.text += character;
+
             yield return new WaitForSecondsRealtime(typingSpeed);
         }
+
+        isTyping = false;
     }
 
     private IEnumerator FadeOut()
