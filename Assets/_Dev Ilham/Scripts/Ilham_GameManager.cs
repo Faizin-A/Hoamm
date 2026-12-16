@@ -57,7 +57,7 @@ public class ChanceUpgrade
     [Header("Upgrade peluang variasi sampah")]
     public ChanceUpgrade[] chanceUpgrades;
 
-    int money = 10000;
+    int money;
     int damageLevel;
 
     public int Damage => 1 + damageLevel * damagePerLevel;
